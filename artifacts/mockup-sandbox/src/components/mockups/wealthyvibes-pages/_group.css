@@ -1,0 +1,18 @@
+/* WealthyVibes brand tokens — imported by every page in this group */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --wv-cream: #FAF8F3;
+  --wv-offwhite: #FFFDF9;
+  --wv-canvas: #F0EDE6;
+  --wv-sage: #8BAF7C;
+  --wv-sage-light: #C8DCC0;
+  --wv-sage-pale: #EDF4EA;
+  --wv-forest: #1A3D2B;
+  --wv-forest-dark: #122B1E;
+  --wv-border: #E8E3D9;
+  --wv-text: #1C1917;
+  --wv-muted: #78716C;
+  --wv-light: #A8A29E;
+  --wv-whatsapp: #25D366;
+}
