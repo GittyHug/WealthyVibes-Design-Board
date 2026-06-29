@@ -70,9 +70,9 @@ export function HomePage() {
               Clinical-grade formulations designed for maximum bioavailability. We believe wellness should feel like a reward, not a chore.
             </p>
             <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-              <button style={{ background: "#1A3D2B", color: "#FFFDF9", padding: "16px 32px", borderRadius: 8, fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, letterSpacing: "0.5px", cursor: "pointer", border: "none", transition: "opacity 0.2s" }} onMouseOver={e => e.currentTarget.style.opacity = "0.9"} onMouseOut={e => e.currentTarget.style.opacity = "1"}>
-                Shop All Formulations
-              </button>
+              <a href="https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20WealthyVibes%20supplements" target="_blank" rel="noopener noreferrer" style={{ background: "#1A3D2B", color: "#FFFDF9", padding: "16px 32px", borderRadius: 8, fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, letterSpacing: "0.5px", cursor: "pointer", border: "none", transition: "opacity 0.2s", textDecoration: "none", display: "inline-block" }} onMouseOver={e => e.currentTarget.style.opacity = "0.9"} onMouseOut={e => e.currentTarget.style.opacity = "1"}>
+                Order via WhatsApp
+              </a>
               <button style={{ background: "transparent", color: "#1A3D2B", padding: "16px 32px", borderRadius: 8, fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, letterSpacing: "0.5px", cursor: "pointer", border: "1px solid #1A3D2B", transition: "background 0.2s" }} onMouseOver={e => {e.currentTarget.style.background = "#1A3D2B"; e.currentTarget.style.color = "#FFFDF9"}} onMouseOut={e => {e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#1A3D2B"}}>
                 Our Philosophy
               </button>

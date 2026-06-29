@@ -79,7 +79,10 @@ export function Navbar({ activePage = "home" }: { activePage?: string }) {
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#78716C", cursor: "pointer" }}>
             Sign In
           </span>
-          <div
+          <a
+            href="https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20WealthyVibes%20supplements"
+            target="_blank"
+            rel="noopener noreferrer"
             style={{
               background: "#1A3D2B",
               color: "#FFFDF9",
@@ -90,10 +93,12 @@ export function Navbar({ activePage = "home" }: { activePage?: string }) {
               fontWeight: 600,
               cursor: "pointer",
               letterSpacing: "0.3px",
+              textDecoration: "none",
+              display: "inline-block",
             }}
           >
-            Shop Now
-          </div>
+            Order via WhatsApp
+          </a>
           {/* Cart */}
           <div style={{ position: "relative", cursor: "pointer" }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1917" strokeWidth="1.8">

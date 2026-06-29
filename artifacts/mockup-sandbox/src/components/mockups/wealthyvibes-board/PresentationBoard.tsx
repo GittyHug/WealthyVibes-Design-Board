@@ -106,9 +106,9 @@ const Screen1 = () => (
           Clinically formulated. Thoughtfully sourced.<br/>Delivered to your door.
         </p>
         <div className="flex gap-4">
-          <button className="bg-[#1A3D2B] text-white px-8 py-3.5 rounded-full font-medium text-sm shadow-[0_8px_15px_-3px_rgba(26,61,43,0.3)] transition hover:bg-[#142f21] hover:shadow-[0_10px_20px_-3px_rgba(26,61,43,0.4)]">
-            Shop Now
-          </button>
+          <a href="https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20WealthyVibes%20supplements" target="_blank" rel="noopener noreferrer" className="bg-[#1A3D2B] text-white px-8 py-3.5 rounded-full font-medium text-sm shadow-[0_8px_15px_-3px_rgba(26,61,43,0.3)] transition hover:bg-[#142f21] hover:shadow-[0_10px_20px_-3px_rgba(26,61,43,0.4)]" style={{ textDecoration: "none", display: "inline-block" }}>
+            Order via WhatsApp
+          </a>
           <button className="border border-[#1A3D2B]/20 text-[#1A3D2B] px-8 py-3.5 rounded-full font-medium text-sm transition hover:bg-[#1A3D2B]/5">
             Explore Collection
           </button>
