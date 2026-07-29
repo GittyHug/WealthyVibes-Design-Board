@@ -2,15 +2,24 @@ import { Navbar } from "./_shared/Navbar";
 import { Footer } from "./_shared/Footer";
 import "./_group.css";
 import { ArrowRight, CheckCircle2, Shield, Leaf, Beaker } from "lucide-react";
+import { motion } from "framer-motion";
+import { pageVariants, revealVariants, cardHover, buttonTap, buttonHover, useScrollReveal } from "./_shared/animations";
 
 export function AboutPage() {
+  const { ref: heroRef, animate: heroAnim } = useScrollReveal();
+  const { ref: storyRef, animate: storyAnim } = useScrollReveal();
+  const { ref: scienceRef, animate: scienceAnim } = useScrollReveal();
+  const { ref: philosophyRef, animate: philosophyAnim } = useScrollReveal();
+  const { ref: teamRef, animate: teamAnim } = useScrollReveal();
+  const { ref: ctaRef, animate: ctaAnim } = useScrollReveal();
+
   return (
-    <div style={{ backgroundColor: "#FAF8F3", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit" style={{ backgroundColor: "#FAF8F3", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Navbar activePage="about" />
 
       <main style={{ flex: 1 }}>
         {/* Section 1: Hero Manifesto */}
-        <section style={{ 
+        <motion.section ref={heroRef} variants={revealVariants} initial="hidden" animate={heroAnim} style={{ 
           padding: "80px 32px",
           display: "flex",
           justifyContent: "center",
@@ -71,10 +80,10 @@ export function AboutPage() {
               />
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 2: The Story */}
-        <section style={{ 
+        <motion.section ref={storyRef} variants={revealVariants} initial="hidden" animate={storyAnim} style={{ 
           padding: "120px 32px",
           backgroundColor: "#FAF8F3",
           display: "flex",
@@ -122,10 +131,10 @@ export function AboutPage() {
               </p>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 3: Our Science */}
-        <section style={{ 
+        <motion.section ref={scienceRef} variants={revealVariants} initial="hidden" animate={scienceAnim} style={{ 
           padding: "100px 32px",
           backgroundColor: "#FFFDF9",
           borderTop: "1px solid #E8E3D9",
@@ -179,7 +188,7 @@ export function AboutPage() {
                   icon: <Leaf size={28} color="#8BAF7C" />
                 }
               ].map((pillar, i) => (
-                <div key={i} style={{ 
+                <motion.div key={i} initial="rest" whileHover="hover" variants={cardHover} transition={{ delay: 0.1 * i }} style={{ 
                   padding: "32px", 
                   backgroundColor: "#FAF8F3", 
                   borderRadius: "12px",
@@ -205,14 +214,14 @@ export function AboutPage() {
                   }}>
                     {pillar.desc}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 4: Philosophy */}
-        <section style={{ 
+        <motion.section ref={philosophyRef} variants={revealVariants} initial="hidden" animate={philosophyAnim} style={{ 
           padding: "120px 32px",
           backgroundColor: "#1A3D2B",
           color: "#FFFDF9",
@@ -237,10 +246,10 @@ export function AboutPage() {
               Our philosophy is rooted in the belief that feeling exceptionally well should be the norm, not the exception. We build tools that help you return to your highest state of being.
             </p>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 5: The Team */}
-        <section style={{ 
+        <motion.section ref={teamRef} variants={revealVariants} initial="hidden" animate={teamAnim} style={{ 
           padding: "100px 32px",
           backgroundColor: "#FAF8F3"
         }}>
@@ -322,10 +331,10 @@ export function AboutPage() {
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 6: CTA */}
-        <section style={{ 
+        <motion.section ref={ctaRef} variants={revealVariants} initial="hidden" animate={ctaAnim} style={{ 
           padding: "100px 32px",
           backgroundColor: "#FFFDF9",
           borderTop: "1px solid #E8E3D9"
@@ -359,7 +368,7 @@ export function AboutPage() {
               Speak directly with our formulation team or order instantly via WhatsApp. Experience the WealthyVibes standard.
             </p>
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", justifyContent: "center" }}>
-              <a href="https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20WealthyVibes%20supplements" target="_blank" rel="noopener noreferrer" style={{
+              <motion.a whileTap={buttonTap} whileHover={buttonHover} href="https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20WealthyVibes%20supplements" target="_blank" rel="noopener noreferrer" style={{
                 backgroundColor: "#25D366",
                 color: "#FFFDF9",
                 border: "none",
@@ -380,8 +389,8 @@ export function AboutPage() {
                   <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.528 5.845L0 24l6.335-1.652A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.369l-.36-.213-3.714.968.991-3.602-.234-.371A9.818 9.818 0 1 1 12 21.818z" />
                 </svg>
                 Chat on WhatsApp
-              </a>
-              <a href="https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20WealthyVibes%20supplements" target="_blank" rel="noopener noreferrer" style={{
+              </motion.a>
+              <motion.a whileTap={buttonTap} whileHover={buttonHover} href="https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20WealthyVibes%20supplements" target="_blank" rel="noopener noreferrer" style={{
                 backgroundColor: "#1A3D2B",
                 color: "#FFFDF9",
                 border: "none",
@@ -398,14 +407,14 @@ export function AboutPage() {
               }}>
                 Order via WhatsApp
                 <ArrowRight size={18} />
-              </a>
+              </motion.a>
             </div>
           </div>
-        </section>
+        </motion.section>
 
       </main>
 
       <Footer />
-    </div>
+    </motion.div>
   );
 }

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, Check, Star } from 'lucide-react';
+import { motion, AnimatePresence } from "framer-motion";
+import { pageVariants, staggerContainer, staggerChild, buttonTap, buttonHover } from "./_shared/animations";
 import "./_group.css";
 
 export function SignUp() {
@@ -9,7 +11,7 @@ export function SignUp() {
   const goals = ['Better Sleep', 'More Energy', 'Immune Support', 'Weight Management'];
   
   return (
-    <div className="min-h-screen flex w-full" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit" className="min-h-screen flex w-full" style={{ fontFamily: "'Inter', sans-serif" }}>
       {/* Left Panel */}
       <div 
         className="hidden lg:flex flex-col relative w-[55%] p-12 lg:p-16 justify-between overflow-hidden" 
@@ -33,40 +35,60 @@ export function SignUp() {
 
         {/* Top: Logo */}
         <div className="relative z-10">
-          <h1 style={{ fontFamily: "'Playfair Display', serif" }} className="text-2xl font-bold tracking-tight">
+          <motion.h1 
+            initial={{ opacity:0, x:-16 }} 
+            animate={{ opacity:1, x:0 }} 
+            transition={{ delay:0.2, duration:0.5, ease:[0.22,1,0.36,1] }}
+            style={{ fontFamily: "'Playfair Display', serif" }} 
+            className="text-2xl font-bold tracking-tight"
+          >
             WealthyVibes
-          </h1>
+          </motion.h1>
         </div>
 
         {/* Middle: Copy & Pills */}
         <div className="relative z-10 max-w-xl">
-          <h2 
+          <motion.h2 
+            initial={{ opacity:0, x:-16 }} 
+            animate={{ opacity:1, x:0 }} 
+            transition={{ delay:0.3, duration:0.6 }}
             style={{ fontFamily: "'Playfair Display', serif" }} 
             className="text-5xl lg:text-6xl font-medium leading-[1.1] mb-8"
           >
             Your wellness ritual starts here.
-          </h2>
+          </motion.h2>
           
-          <div className="flex flex-wrap gap-3">
+          <motion.div 
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-wrap gap-3"
+          >
             {[
               "Clinically formulated", 
               "Transparent ingredients", 
               "Free shipping over $60"
             ].map(pill => (
-              <div 
+              <motion.div 
+                variants={staggerChild}
                 key={pill} 
                 className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm"
                 style={{ backgroundColor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)' }}
               >
                 <Check size={14} style={{ color: '#8BAF7C' }} />
                 <span>{pill}</span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         {/* Bottom: Testimonial */}
-        <div className="relative z-10 mt-20 max-w-md">
+        <motion.div 
+          initial={{ opacity:0, y:12 }} 
+          animate={{ opacity:1, y:0 }} 
+          transition={{ delay:0.6, duration:0.5 }}
+          className="relative z-10 mt-20 max-w-md"
+        >
           <div className="flex gap-1 mb-4">
             {[...Array(5)].map((_, i) => (
               <Star key={i} size={16} fill="#C8DCC0" color="#C8DCC0" />
@@ -84,7 +106,7 @@ export function SignUp() {
               <div className="text-sm opacity-80" style={{ color: '#C8DCC0' }}>Verified Member</div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Right Panel */}
@@ -101,25 +123,33 @@ export function SignUp() {
           </div>
           
           <div className="mb-10">
-            <h2 
+            <motion.h2 
+              initial={{ opacity:0, y:16 }} 
+              animate={{ opacity:1, y:0 }} 
+              transition={{ delay:0.15, duration:0.55 }}
               style={{ fontFamily: "'Playfair Display', serif", color: '#1A3D2B' }}
               className="text-3xl sm:text-4xl font-semibold mb-3"
             >
               Create your account
-            </h2>
+            </motion.h2>
             <p style={{ color: '#78716C' }} className="text-base">
               Join 14,000+ members on their wellness journey
             </p>
           </div>
 
           <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-            <div className="grid grid-cols-2 gap-4">
+            <motion.div 
+              initial={{ opacity:0, y:16 }} 
+              animate={{ opacity:1, y:0 }} 
+              transition={{ delay:0.25, duration:0.5 }}
+              className="grid grid-cols-2 gap-4"
+            >
               <div className="space-y-2">
                 <label className="text-sm font-medium" style={{ color: '#1C1917' }}>First Name</label>
                 <input 
                   type="text" 
                   className="w-full px-4 py-3.5 rounded-xl outline-none transition-all focus:ring-2 focus:ring-offset-1 focus:ring-[#8BAF7C]/50"
-                  style={{ backgroundColor: '#FFFDF9', border: '1px solid #E8E3D9', color: '#1C1917' }}
+                  style={{ backgroundColor: '#FFFDF9', border: '1px solid #E8E3D9', color: '#1C1917', transition: "border-color 0.2s ease, box-shadow 0.2s ease" }}
                   placeholder="Jane"
                 />
               </div>
@@ -128,29 +158,39 @@ export function SignUp() {
                 <input 
                   type="text" 
                   className="w-full px-4 py-3.5 rounded-xl outline-none transition-all focus:ring-2 focus:ring-offset-1 focus:ring-[#8BAF7C]/50"
-                  style={{ backgroundColor: '#FFFDF9', border: '1px solid #E8E3D9', color: '#1C1917' }}
+                  style={{ backgroundColor: '#FFFDF9', border: '1px solid #E8E3D9', color: '#1C1917', transition: "border-color 0.2s ease, box-shadow 0.2s ease" }}
                   placeholder="Doe"
                 />
               </div>
-            </div>
+            </motion.div>
 
-            <div className="space-y-2">
+            <motion.div 
+              initial={{ opacity:0, y:16 }} 
+              animate={{ opacity:1, y:0 }} 
+              transition={{ delay:0.32, duration:0.5 }}
+              className="space-y-2"
+            >
               <label className="text-sm font-medium" style={{ color: '#1C1917' }}>Email address</label>
               <input 
                 type="email" 
                 className="w-full px-4 py-3.5 rounded-xl outline-none transition-all focus:ring-2 focus:ring-offset-1 focus:ring-[#8BAF7C]/50"
-                style={{ backgroundColor: '#FFFDF9', border: '1px solid #E8E3D9', color: '#1C1917' }}
+                style={{ backgroundColor: '#FFFDF9', border: '1px solid #E8E3D9', color: '#1C1917', transition: "border-color 0.2s ease, box-shadow 0.2s ease" }}
                 placeholder="jane@example.com"
               />
-            </div>
+            </motion.div>
 
-            <div className="space-y-2">
+            <motion.div 
+              initial={{ opacity:0, y:16 }} 
+              animate={{ opacity:1, y:0 }} 
+              transition={{ delay:0.39, duration:0.5 }}
+              className="space-y-2"
+            >
               <label className="text-sm font-medium" style={{ color: '#1C1917' }}>Password</label>
               <div className="relative">
                 <input 
                   type={showPassword ? "text" : "password"}
                   className="w-full pl-4 pr-12 py-3.5 rounded-xl outline-none transition-all focus:ring-2 focus:ring-offset-1 focus:ring-[#8BAF7C]/50"
-                  style={{ backgroundColor: '#FFFDF9', border: '1px solid #E8E3D9', color: '#1C1917' }}
+                  style={{ backgroundColor: '#FFFDF9', border: '1px solid #E8E3D9', color: '#1C1917', transition: "border-color 0.2s ease, box-shadow 0.2s ease" }}
                   placeholder="••••••••"
                 />
                 <button 
@@ -162,9 +202,14 @@ export function SignUp() {
                   {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="space-y-3 pt-2">
+            <motion.div 
+              initial={{ opacity:0, y:16 }} 
+              animate={{ opacity:1, y:0 }} 
+              transition={{ delay:0.46, duration:0.5 }}
+              className="space-y-3 pt-2"
+            >
               <label className="text-sm font-medium block" style={{ color: '#1C1917' }}>What's your main goal?</label>
               <div className="flex flex-wrap gap-2.5">
                 {goals.map(goal => (
@@ -184,29 +229,36 @@ export function SignUp() {
                   </button>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
-            <div className="flex items-start gap-3 pt-4">
+            <motion.div 
+              initial={{ opacity:0, y:16 }} 
+              animate={{ opacity:1, y:0 }} 
+              transition={{ delay:0.50, duration:0.5 }}
+              className="flex items-start gap-3 pt-4"
+            >
               <div className="flex items-center h-5 mt-0.5">
                 <input 
                   type="checkbox" 
                   id="terms" 
                   className="w-4 h-4 rounded border-gray-300 cursor-pointer"
-                  style={{ accentColor: '#1A3D2B' }}
+                  style={{ accentColor: '#1A3D2B', transition: "border-color 0.2s ease, box-shadow 0.2s ease" }}
                 />
               </div>
               <label htmlFor="terms" className="text-sm cursor-pointer" style={{ color: '#78716C', lineHeight: '1.5' }}>
                 I agree to the <a href="#" className="underline hover:text-black transition-colors">Terms of Service</a> and <a href="#" className="underline hover:text-black transition-colors">Privacy Policy</a>.
               </label>
-            </div>
+            </motion.div>
 
-            <button 
+            <motion.button 
               type="submit"
+              whileTap={buttonTap}
+              whileHover={{ opacity:0.92 }}
               className="w-full py-4 rounded-xl font-medium text-white hover:opacity-90 transition-all mt-4 transform active:scale-[0.98]"
               style={{ backgroundColor: '#1A3D2B', boxShadow: '0 4px 14px rgba(26,61,43,0.2)' }}
             >
               Create Account
-            </button>
+            </motion.button>
           </form>
 
           <div className="relative my-8">
@@ -237,6 +289,6 @@ export function SignUp() {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

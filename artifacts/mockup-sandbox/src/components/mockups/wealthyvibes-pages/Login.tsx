@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Eye, EyeOff, Lock, ShieldCheck, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { pageVariants, buttonTap, buttonHover } from "./_shared/animations";
 import "./_group.css";
 
 export function Login() {
@@ -8,7 +10,11 @@ export function Login() {
   const [password, setPassword] = useState("");
 
   return (
-    <div
+    <motion.div
+      variants={pageVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
       style={{
         display: "flex",
         minHeight: "100vh",
@@ -56,7 +62,12 @@ export function Login() {
         />
 
         {/* Top: Logo */}
-        <div style={{ position: "relative", zIndex: 2 }}>
+        <motion.div 
+          initial={{ opacity:0, x:-16 }} 
+          animate={{ opacity:1, x:0 }} 
+          transition={{ delay:0.2, duration:0.5 }}
+          style={{ position: "relative", zIndex: 2 }}
+        >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div
               style={{
@@ -80,13 +91,22 @@ export function Login() {
               WealthyVibes
             </span>
           </div>
-        </div>
+        </motion.div>
 
         {/* Center: Editorial headline */}
-        <div style={{ position: "relative", zIndex: 2 }}>
+        <motion.div 
+          initial={{ opacity:0, x:-16 }} 
+          animate={{ opacity:1, x:0 }} 
+          transition={{ delay:0.35, duration:0.5 }}
+          style={{ position: "relative", zIndex: 2 }}
+        >
           {/* Sage accent rule */}
-          <div
+          <motion.div
+            initial={{ scaleX:0 }} 
+            animate={{ scaleX:1 }} 
+            transition={{ delay:0.3, duration:0.5, ease:[0.22,1,0.36,1] }}
             style={{
+              transformOrigin: "left",
               width: 36,
               height: 3,
               borderRadius: 2,
@@ -124,13 +144,17 @@ export function Login() {
             Premium supplements, clinically formulated and transparently
             sourced — delivered to your door.
           </p>
-        </div>
+        </motion.div>
 
         {/* Bottom: Social proof */}
         <div style={{ position: "relative", zIndex: 2 }}>
           {/* Divider */}
-          <div
+          <motion.div
+            initial={{ scaleX:0 }} 
+            animate={{ scaleX:1 }} 
+            transition={{ delay:0.3, duration:0.5, ease:[0.22,1,0.36,1] }}
             style={{
+              transformOrigin: "left",
               height: 1,
               backgroundColor: "rgba(139,175,124,0.25)",
               marginBottom: 24,
@@ -138,7 +162,10 @@ export function Login() {
           />
 
           {/* Member count pill */}
-          <div
+          <motion.div
+            initial={{ opacity:0, y:10 }} 
+            animate={{ opacity:1, y:0 }} 
+            transition={{ delay:0.5, duration:0.5 }}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -175,10 +202,15 @@ export function Login() {
             >
               14,000+ members
             </span>
-          </div>
+          </motion.div>
 
           {/* Quote */}
-          <blockquote style={{ margin: 0 }}>
+          <motion.blockquote 
+            initial={{ opacity:0, y:10 }} 
+            animate={{ opacity:1, y:0 }} 
+            transition={{ delay:0.6, duration:0.5 }}
+            style={{ margin: 0 }}
+          >
             {/* Stars */}
             <div style={{ display: "flex", gap: 2, marginBottom: 10 }}>
               {[...Array(5)].map((_, i) => (
@@ -216,7 +248,7 @@ export function Login() {
             >
               — Amara J., member since 2023
             </span>
-          </blockquote>
+          </motion.blockquote>
         </div>
       </div>
 
@@ -258,7 +290,8 @@ export function Login() {
         <div style={{ width: "100%", maxWidth: 400 }}>
           {/* Heading */}
           <div style={{ marginBottom: 36 }}>
-            <p
+            <motion.p
+              initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1, duration:0.5 }}
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 12,
@@ -270,8 +303,9 @@ export function Login() {
               }}
             >
               Welcome back
-            </p>
-            <h1
+            </motion.p>
+            <motion.h1
+              initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.2, duration:0.5 }}
               style={{
                 fontFamily: "'Playfair Display', serif",
                 fontSize: 36,
@@ -285,8 +319,9 @@ export function Login() {
               Sign in to your
               <br />
               account
-            </h1>
-            <p
+            </motion.h1>
+            <motion.p
+              initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.25, duration:0.5 }}
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontSize: 14,
@@ -296,11 +331,13 @@ export function Login() {
               }}
             >
               Continue your daily wellness ritual.
-            </p>
+            </motion.p>
           </div>
 
           {/* Google button */}
-          <button
+          <motion.button
+            initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.3, duration:0.5 }}
+            whileTap={buttonTap}
             style={{
               width: "100%",
               display: "flex",
@@ -327,10 +364,11 @@ export function Login() {
               <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
             </svg>
             Continue with Google
-          </button>
+          </motion.button>
 
           {/* Divider */}
-          <div
+          <motion.div
+            initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.35, duration:0.5 }}
             style={{
               display: "flex",
               alignItems: "center",
@@ -349,12 +387,12 @@ export function Login() {
               or sign in with email
             </span>
             <div style={{ flex: 1, height: 1, backgroundColor: "#E8E3D9" }} />
-          </div>
+          </motion.div>
 
           {/* Form */}
           <form onSubmit={(e) => e.preventDefault()} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             {/* Email */}
-            <div>
+            <motion.div initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.4, duration:0.5 }}>
               <label
                 style={{
                   display: "block",
@@ -383,7 +421,7 @@ export function Login() {
                   color: "#1C1917",
                   outline: "none",
                   boxSizing: "border-box",
-                  transition: "border-color 0.2s, box-shadow 0.2s",
+                  transition: "border-color 0.2s ease, box-shadow 0.2s ease",
                 }}
                 onFocus={(e) => {
                   e.target.style.borderColor = "#8BAF7C";
@@ -394,10 +432,10 @@ export function Login() {
                   e.target.style.boxShadow = "none";
                 }}
               />
-            </div>
+            </motion.div>
 
             {/* Password */}
-            <div>
+            <motion.div initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.45, duration:0.5 }}>
               <div
                 style={{
                   display: "flex",
@@ -446,7 +484,7 @@ export function Login() {
                     color: "#1C1917",
                     outline: "none",
                     boxSizing: "border-box",
-                    transition: "border-color 0.2s, box-shadow 0.2s",
+                    transition: "border-color 0.2s ease, box-shadow 0.2s ease",
                   }}
                   onFocus={(e) => {
                     e.target.style.borderColor = "#8BAF7C";
@@ -481,10 +519,13 @@ export function Login() {
                   )}
                 </button>
               </div>
-            </div>
+            </motion.div>
 
             {/* Sign In button */}
-            <button
+            <motion.button
+              initial={{ opacity:0, y:10 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.5, duration:0.5 }}
+              whileTap={buttonTap}
+              whileHover={{ opacity:0.9 }}
               type="submit"
               style={{
                 width: "100%",
@@ -517,11 +558,14 @@ export function Login() {
             >
               Sign In
               <ArrowRight size={16} strokeWidth={2.5} />
-            </button>
+            </motion.button>
           </form>
 
           {/* Trust badges */}
-          <div
+          <motion.div
+            initial={{ opacity:0 }}
+            animate={{ opacity:1 }}
+            transition={{ delay:0.55, duration:0.5 }}
             style={{
               display: "flex",
               alignItems: "center",
@@ -551,9 +595,9 @@ export function Login() {
                 {label}
               </div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

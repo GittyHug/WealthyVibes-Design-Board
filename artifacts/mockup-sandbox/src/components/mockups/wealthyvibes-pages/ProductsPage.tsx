@@ -1,4 +1,6 @@
 import React, { useState, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { pageVariants, revealVariants, staggerContainer, staggerChild, cardHover, buttonTap, useScrollReveal } from "./_shared/animations";
 import { Navbar } from "./_shared/Navbar";
 import { Footer } from "./_shared/Footer";
 import "./_group.css";
@@ -45,6 +47,9 @@ export function ProductsPage() {
   const [sortBy, setSortBy] = useState("Best Sellers");
   const [isSortOpen, setIsSortOpen] = useState(false);
 
+  const headerReveal = useScrollReveal();
+  const filterReveal = useScrollReveal();
+
   const filteredProducts = useMemo(() => {
     let filtered = [...productsData];
     if (activeCategory !== "All") {
@@ -65,11 +70,17 @@ export function ProductsPage() {
   }, [activeCategory, sortBy]);
 
   return (
-    <div style={{ backgroundColor: "#FAF8F3", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit" style={{ backgroundColor: "#FAF8F3", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Navbar activePage="products" />
 
       {/* Page Header */}
-      <header style={{ backgroundColor: "#FAF8F3", padding: "64px 32px", borderBottom: "1px solid #E8E3D9" }}>
+      <motion.header 
+        ref={headerReveal.ref}
+        initial="hidden"
+        animate={headerReveal.animate}
+        variants={revealVariants}
+        style={{ backgroundColor: "#FAF8F3", padding: "64px 32px", borderBottom: "1px solid #E8E3D9" }}
+      >
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 24 }}>
           <div>
             <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 48, color: "#1A3D2B", marginBottom: 16, lineHeight: 1.1 }}>
@@ -92,10 +103,18 @@ export function ProductsPage() {
             {productsData.length} products
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Sticky Filter + Sort Bar */}
-      <div style={{ 
+      <motion.div 
+        ref={filterReveal.ref}
+        initial="hidden"
+        animate={filterReveal.animate}
+        variants={{
+          hidden: revealVariants.hidden,
+          visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.05 } }
+        }}
+        style={{ 
         position: "sticky", 
         top: 68, /* Height of Navbar */
         backgroundColor: "rgba(255, 253, 249, 0.95)", 
@@ -182,7 +201,7 @@ export function ProductsPage() {
           </div>
 
         </div>
-      </div>
+      </motion.div>
 
       <main style={{ flex: 1 }}>
         {/* Product Grid */}
@@ -192,152 +211,159 @@ export function ProductsPage() {
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 18, color: "#78716C" }}>No products found in this category.</p>
             </div>
           ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 32 }}>
-              {filteredProducts.map((product) => {
-                const labelColors = getLabelColors(product.category);
-                const whatsappUrl = `https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20${encodeURIComponent(product.name)}`;
-                
-                return (
-                  <div key={product.name} style={{ 
-                    backgroundColor: "#FFFFFF", 
-                    border: "1px solid #E8E3D9", 
-                    borderRadius: 16, 
-                    padding: 28,
-                    display: "flex",
-                    flexDirection: "column",
-                    position: "relative",
-                    transition: "box-shadow 0.3s, transform 0.3s",
-                    cursor: "pointer"
-                  }}
-                  onMouseOver={e => {
-                    e.currentTarget.style.transform = "translateY(-4px)";
-                    e.currentTarget.style.boxShadow = "0 12px 32px rgba(26, 61, 43, 0.05)";
-                  }}
-                  onMouseOut={e => {
-                    e.currentTarget.style.transform = "translateY(0)";
-                    e.currentTarget.style.boxShadow = "none";
-                  }}
-                  >
-                    {/* Badge */}
-                    {product.badge && (
-                      <div style={{ 
-                        position: "absolute", 
-                        top: 24, 
-                        left: 24, 
-                        backgroundColor: "#1A3D2B", 
-                        color: "#FFFDF9", 
-                        padding: "4px 10px", 
-                        borderRadius: 6, 
-                        fontFamily: "'Inter', sans-serif", 
-                        fontSize: 11, 
-                        fontWeight: 700, 
-                        textTransform: "uppercase",
-                        letterSpacing: "0.5px",
-                        zIndex: 10
-                      }}>
-                        {product.badge}
-                      </div>
-                    )}
+            <AnimatePresence mode="wait">
+              <motion.div 
+                key={activeCategory + sortBy}
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+                style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 32 }}
+              >
+                {filteredProducts.map((product) => {
+                  const labelColors = getLabelColors(product.category);
+                  const whatsappUrl = `https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20${encodeURIComponent(product.name)}`;
+                  
+                  return (
+                    <motion.div key={product.name} variants={staggerChild}>
+                      <motion.div 
+                        initial="rest"
+                        whileHover="hover"
+                        variants={cardHover}
+                        style={{ 
+                          backgroundColor: "#FFFFFF", 
+                          border: "1px solid #E8E3D9", 
+                          borderRadius: 16, 
+                          padding: 28,
+                          display: "flex",
+                          flexDirection: "column",
+                          position: "relative",
+                          cursor: "pointer",
+                          height: "100%"
+                        }}
+                      >
+                        {/* Badge */}
+                        {product.badge && (
+                          <div style={{ 
+                            position: "absolute", 
+                            top: 24, 
+                            left: 24, 
+                            backgroundColor: "#1A3D2B", 
+                            color: "#FFFDF9", 
+                            padding: "4px 10px", 
+                            borderRadius: 6, 
+                            fontFamily: "'Inter', sans-serif", 
+                            fontSize: 11, 
+                            fontWeight: 700, 
+                            textTransform: "uppercase",
+                            letterSpacing: "0.5px",
+                            zIndex: 10
+                          }}>
+                            {product.badge}
+                          </div>
+                        )}
 
-                    {/* Bottle Mockup */}
-                    <div style={{ backgroundColor: "#FAF8F3", borderRadius: 12, padding: "40px 0", display: "flex", justifyContent: "center", alignItems: "center", marginBottom: 24 }}>
-                      <div style={{ position: "relative", width: 120, height: 190 }}>
-                        {/* Cap */}
-                        <div style={{ position: "absolute", top: -20, left: "50%", transform: "translateX(-50%)", width: 70, height: 24, background: "#E8E3D9", borderRadius: "6px 6px 2px 2px", boxShadow: "inset 0 -2px 6px rgba(0,0,0,0.08)" }} />
-                        
-                        {/* Body */}
-                        <div style={{ width: "100%", height: "100%", background: "#FFFFFF", borderRadius: "14px 14px 10px 10px", boxShadow: "0 12px 24px -8px rgba(0,0,0,0.1), inset -4px 0 12px rgba(0,0,0,0.03)", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                          <div style={{ height: 24 }} />
-                          {/* Label */}
-                          <div style={{ flex: 1, background: labelColors.bg, padding: "12px 10px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 8, letterSpacing: "1px", color: labelColors.text, opacity: 0.8, textTransform: "uppercase" }}>
-                              WealthyVibes
-                            </div>
-                            <div>
-                              <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 14, color: labelColors.text, lineHeight: 1.1, marginBottom: 6 }}>
-                                {product.name}
+                        {/* Bottle Mockup */}
+                        <div style={{ backgroundColor: "#FAF8F3", borderRadius: 12, padding: "40px 0", display: "flex", justifyContent: "center", alignItems: "center", marginBottom: 24 }}>
+                          <div style={{ position: "relative", width: 120, height: 190 }}>
+                            {/* Cap */}
+                            <div style={{ position: "absolute", top: -20, left: "50%", transform: "translateX(-50%)", width: 70, height: 24, background: "#E8E3D9", borderRadius: "6px 6px 2px 2px", boxShadow: "inset 0 -2px 6px rgba(0,0,0,0.08)" }} />
+                            
+                            {/* Body */}
+                            <div style={{ width: "100%", height: "100%", background: "#FFFFFF", borderRadius: "14px 14px 10px 10px", boxShadow: "0 12px 24px -8px rgba(0,0,0,0.1), inset -4px 0 12px rgba(0,0,0,0.03)", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+                              <div style={{ height: 24 }} />
+                              {/* Label */}
+                              <div style={{ flex: 1, background: labelColors.bg, padding: "12px 10px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 8, letterSpacing: "1px", color: labelColors.text, opacity: 0.8, textTransform: "uppercase" }}>
+                                  WealthyVibes
+                                </div>
+                                <div>
+                                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 14, color: labelColors.text, lineHeight: 1.1, marginBottom: 6 }}>
+                                    {product.name}
+                                  </div>
+                                  <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 8, color: labelColors.text, opacity: 0.9, borderTop: `1px solid ${labelColors.text}40`, paddingTop: 4 }}>
+                                    60 Capsules
+                                  </div>
+                                </div>
                               </div>
-                              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 8, color: labelColors.text, opacity: 0.9, borderTop: `1px solid ${labelColors.text}40`, paddingTop: 4 }}>
-                                60 Capsules
-                              </div>
+                              <div style={{ height: 16 }} />
                             </div>
                           </div>
-                          <div style={{ height: 16 }} />
                         </div>
-                      </div>
-                    </div>
 
-                    {/* Product Details */}
-                    <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-                      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 600, color: "#8BAF7C", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 8 }}>
-                        {product.category}
-                      </div>
-                      <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, color: "#1A3D2B", marginBottom: 12 }}>
-                        {product.name}
-                      </h2>
-                      
-                      {/* Rating */}
-                      <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 12 }}>
-                        <div style={{ display: "flex", gap: 2 }}>
-                          {[...Array(5)].map((_, i) => (
-                            <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="#8BAF7C">
-                              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        {/* Product Details */}
+                        <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
+                          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 600, color: "#8BAF7C", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 8 }}>
+                            {product.category}
+                          </div>
+                          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, color: "#1A3D2B", marginBottom: 12 }}>
+                            {product.name}
+                          </h2>
+                          
+                          {/* Rating */}
+                          <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 12 }}>
+                            <div style={{ display: "flex", gap: 2 }}>
+                              {[...Array(5)].map((_, i) => (
+                                <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="#8BAF7C">
+                                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                              ))}
+                            </div>
+                            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#78716C" }}>
+                              {product.rating} ({product.reviews})
+                            </span>
+                          </div>
+
+                          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#78716C", lineHeight: 1.5, marginBottom: 20, flex: 1 }}>
+                            {product.desc}
+                          </p>
+
+                          <div style={{ marginBottom: 20 }}>
+                            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 22, fontWeight: 700, color: "#1C1917" }}>
+                              {product.price}
+                            </div>
+                            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#8BAF7C", marginTop: 4 }}>
+                              Subscribe & Save 10%
+                            </div>
+                          </div>
+
+                          {/* WhatsApp CTA */}
+                          <motion.a 
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileTap={buttonTap}
+                            style={{ 
+                              width: "100%", 
+                              backgroundColor: "#1A3D2B", 
+                              color: "#FFFDF9", 
+                              padding: "14px", 
+                              borderRadius: 8, 
+                              fontFamily: "'Inter', sans-serif", 
+                              fontSize: 14, 
+                              fontWeight: 600, 
+                              display: "flex", 
+                              justifyContent: "center", 
+                              alignItems: "center", 
+                              gap: 10,
+                              textDecoration: "none",
+                              transition: "background-color 0.2s"
+                            }}
+                            onMouseOver={e => e.currentTarget.style.backgroundColor = "#122B1E"}
+                            onMouseOut={e => e.currentTarget.style.backgroundColor = "#1A3D2B"}
+                          >
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFDF9">
+                              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.528 5.845L0 24l6.335-1.652A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.369l-.36-.213-3.714.968.991-3.602-.234-.371A9.818 9.818 0 1 1 12 21.818z" />
                             </svg>
-                          ))}
+                            Order via WhatsApp
+                          </motion.a>
                         </div>
-                        <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#78716C" }}>
-                          {product.rating} ({product.reviews})
-                        </span>
-                      </div>
-
-                      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#78716C", lineHeight: 1.5, marginBottom: 20, flex: 1 }}>
-                        {product.desc}
-                      </p>
-
-                      <div style={{ marginBottom: 20 }}>
-                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 22, fontWeight: 700, color: "#1C1917" }}>
-                          {product.price}
-                        </div>
-                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#8BAF7C", marginTop: 4 }}>
-                          Subscribe & Save 10%
-                        </div>
-                      </div>
-
-                      {/* WhatsApp CTA */}
-                      <a 
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ 
-                          width: "100%", 
-                          backgroundColor: "#1A3D2B", 
-                          color: "#FFFDF9", 
-                          padding: "14px", 
-                          borderRadius: 8, 
-                          fontFamily: "'Inter', sans-serif", 
-                          fontSize: 14, 
-                          fontWeight: 600, 
-                          display: "flex", 
-                          justifyContent: "center", 
-                          alignItems: "center", 
-                          gap: 10,
-                          textDecoration: "none",
-                          transition: "background-color 0.2s"
-                        }}
-                        onMouseOver={e => e.currentTarget.style.backgroundColor = "#122B1E"}
-                        onMouseOut={e => e.currentTarget.style.backgroundColor = "#1A3D2B"}
-                      >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFDF9">
-                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.528 5.845L0 24l6.335-1.652A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.369l-.36-.213-3.714.968.991-3.602-.234-.371A9.818 9.818 0 1 1 12 21.818z" />
-                        </svg>
-                        Order via WhatsApp
-                      </a>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                      </motion.div>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
           )}
         </section>
 
@@ -382,6 +408,6 @@ export function ProductsPage() {
       </main>
 
       <Footer />
-    </div>
+    </motion.div>
   );
 }

@@ -1,6 +1,8 @@
 import { Navbar } from "./_shared/Navbar";
 import { Footer } from "./_shared/Footer";
 import "./_group.css";
+import { motion } from "framer-motion";
+import { pageVariants, revealVariants, cardHover, buttonTap, buttonHover, useScrollReveal } from "./_shared/animations";
 
 const products = [
   { 
@@ -52,13 +54,21 @@ const reviews = [
 ];
 
 export function HomePage() {
+  const { ref: heroRef, animate: heroAnim } = useScrollReveal();
+  const { ref: productsRef, animate: productsAnim } = useScrollReveal();
+  const { ref: scienceRef, animate: scienceAnim } = useScrollReveal();
+  const { ref: socialRef, animate: socialAnim } = useScrollReveal();
+  const { ref: lifestyleRef, animate: lifestyleAnim } = useScrollReveal();
+  const { ref: whatsappRef, animate: whatsappAnim } = useScrollReveal();
+  const { ref: newsletterRef, animate: newsletterAnim } = useScrollReveal();
+
   return (
-    <div style={{ backgroundColor: "#FAF8F3", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit" style={{ backgroundColor: "#FAF8F3", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Navbar activePage="home" />
 
       <main style={{ flex: 1 }}>
         {/* Section 1: Hero */}
-        <section style={{ padding: "80px 32px", maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center", minHeight: "80vh" }}>
+        <motion.section ref={heroRef} variants={revealVariants} initial="hidden" animate={heroAnim} style={{ padding: "80px 32px", maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center", minHeight: "80vh" }}>
           <div style={{ maxWidth: 540 }}>
             <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "2px", color: "#8BAF7C", textTransform: "uppercase", marginBottom: 24 }}>
               The New Standard
@@ -70,12 +80,12 @@ export function HomePage() {
               Clinical-grade formulations designed for maximum bioavailability. We believe wellness should feel like a reward, not a chore.
             </p>
             <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-              <a href="https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20WealthyVibes%20supplements" target="_blank" rel="noopener noreferrer" style={{ background: "#1A3D2B", color: "#FFFDF9", padding: "16px 32px", borderRadius: 8, fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, letterSpacing: "0.5px", cursor: "pointer", border: "none", transition: "opacity 0.2s", textDecoration: "none", display: "inline-block" }} onMouseOver={e => e.currentTarget.style.opacity = "0.9"} onMouseOut={e => e.currentTarget.style.opacity = "1"}>
+              <motion.a whileTap={buttonTap} whileHover={buttonHover} href="https://wa.me/YOUR_NUMBER?text=Hi!%20I'm%20interested%20in%20WealthyVibes%20supplements" target="_blank" rel="noopener noreferrer" style={{ background: "#1A3D2B", color: "#FFFDF9", padding: "16px 32px", borderRadius: 8, fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, letterSpacing: "0.5px", cursor: "pointer", border: "none", transition: "opacity 0.2s", textDecoration: "none", display: "inline-block" }} onMouseOver={e => e.currentTarget.style.opacity = "0.9"} onMouseOut={e => e.currentTarget.style.opacity = "1"}>
                 Order via WhatsApp
-              </a>
-              <button style={{ background: "transparent", color: "#1A3D2B", padding: "16px 32px", borderRadius: 8, fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, letterSpacing: "0.5px", cursor: "pointer", border: "1px solid #1A3D2B", transition: "background 0.2s" }} onMouseOver={e => {e.currentTarget.style.background = "#1A3D2B"; e.currentTarget.style.color = "#FFFDF9"}} onMouseOut={e => {e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#1A3D2B"}}>
+              </motion.a>
+              <motion.button whileTap={buttonTap} whileHover={buttonHover} style={{ background: "transparent", color: "#1A3D2B", padding: "16px 32px", borderRadius: 8, fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, letterSpacing: "0.5px", cursor: "pointer", border: "1px solid #1A3D2B", transition: "background 0.2s" }} onMouseOver={e => {e.currentTarget.style.background = "#1A3D2B"; e.currentTarget.style.color = "#FFFDF9"}} onMouseOut={e => {e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#1A3D2B"}}>
                 Our Philosophy
-              </button>
+              </motion.button>
             </div>
           </div>
           <div style={{ position: "relative", height: "600px", borderRadius: 24, overflow: "hidden" }}>
@@ -85,10 +95,10 @@ export function HomePage() {
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 2: Featured Products */}
-        <section style={{ backgroundColor: "#FFFDF9", padding: "120px 32px", borderTop: "1px solid #E8E3D9", borderBottom: "1px solid #E8E3D9" }}>
+        <motion.section ref={productsRef} variants={revealVariants} initial="hidden" animate={productsAnim} style={{ backgroundColor: "#FFFDF9", padding: "120px 32px", borderTop: "1px solid #E8E3D9", borderBottom: "1px solid #E8E3D9" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 64 }}>
               <div>
@@ -104,7 +114,7 @@ export function HomePage() {
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
               {products.map((product) => (
-                <div key={product.name} style={{ display: "flex", flexDirection: "column", group: "true", cursor: "pointer" }}>
+                <motion.div key={product.name} initial="rest" whileHover="hover" variants={cardHover} style={{ display: "flex", flexDirection: "column", group: "true", cursor: "pointer" }}>
                   {/* Bottle Mockup */}
                   <div style={{ backgroundColor: "#FAF8F3", borderRadius: 16, padding: "60px 20px", display: "flex", justifyContent: "center", alignItems: "center", marginBottom: 24, position: "relative", transition: "transform 0.3s ease" }} onMouseOver={e => e.currentTarget.style.transform = "translateY(-8px)"} onMouseOut={e => e.currentTarget.style.transform = "translateY(0)"}>
                     <div style={{ position: "relative", width: 140, height: 220 }}>
@@ -139,14 +149,14 @@ export function HomePage() {
                     <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, color: "#78716C" }}>{product.price}</span>
                   </div>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#78716C", lineHeight: 1.5 }}>{product.desc}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 3: The Science */}
-        <section style={{ padding: "120px 32px", maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}>
+        <motion.section ref={scienceRef} variants={revealVariants} initial="hidden" animate={scienceAnim} style={{ padding: "120px 32px", maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}>
           <div style={{ position: "relative", height: "700px", borderRadius: 24, overflow: "hidden" }}>
             <img 
               src="/__mockup/images/wv-ingredients.jpg" 
@@ -188,10 +198,10 @@ export function HomePage() {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 4: Social Proof */}
-        <section style={{ backgroundColor: "#EDF4EA", padding: "120px 32px" }}>
+        <motion.section ref={socialRef} variants={revealVariants} initial="hidden" animate={socialAnim} style={{ backgroundColor: "#EDF4EA", padding: "120px 32px" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto" }}>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 40, color: "#1A3D2B", textAlign: "center", marginBottom: 64 }}>
               Felt by thousands.
@@ -217,10 +227,10 @@ export function HomePage() {
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 5: Lifestyle / Ritual */}
-        <section style={{ padding: "120px 32px", backgroundColor: "#FFFDF9" }}>
+        <motion.section ref={lifestyleRef} variants={revealVariants} initial="hidden" animate={lifestyleAnim} style={{ padding: "120px 32px", backgroundColor: "#FFFDF9" }}>
           <div style={{ maxWidth: 1000, margin: "0 auto", textAlign: "center" }}>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 48, color: "#1A3D2B", marginBottom: 24, lineHeight: 1.1 }}>
               Not just a supplement.<br />A cornerstone of your routine.
@@ -236,10 +246,10 @@ export function HomePage() {
               />
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 6: WhatsApp CTA */}
-        <section style={{ padding: "0 32px 120px", backgroundColor: "#FFFDF9" }}>
+        <motion.section ref={whatsappRef} variants={revealVariants} initial="hidden" animate={whatsappAnim} style={{ padding: "0 32px 120px", backgroundColor: "#FFFDF9" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", backgroundColor: "#1A3D2B", borderRadius: 24, padding: "80px 64px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 48 }}>
             <div style={{ maxWidth: 500 }}>
               <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 40, color: "#FFFDF9", marginBottom: 16 }}>
@@ -250,19 +260,19 @@ export function HomePage() {
               </p>
             </div>
             <div>
-              <button style={{ backgroundColor: "#25D366", color: "#FFFFFF", padding: "18px 36px", borderRadius: 12, fontFamily: "'Inter', sans-serif", fontSize: 16, fontWeight: 700, display: "flex", alignItems: "center", gap: 12, border: "none", cursor: "pointer", transition: "transform 0.2s" }} onMouseOver={e => e.currentTarget.style.transform = "scale(1.02)"} onMouseOut={e => e.currentTarget.style.transform = "scale(1)"}>
+              <motion.button whileTap={buttonTap} whileHover={buttonHover} style={{ backgroundColor: "#25D366", color: "#FFFFFF", padding: "18px 36px", borderRadius: 12, fontFamily: "'Inter', sans-serif", fontSize: 16, fontWeight: 700, display: "flex", alignItems: "center", gap: 12, border: "none", cursor: "pointer", transition: "transform 0.2s" }} onMouseOver={e => e.currentTarget.style.transform = "scale(1.02)"} onMouseOut={e => e.currentTarget.style.transform = "scale(1)"}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
                   <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.528 5.845L0 24l6.335-1.652A11.954 11.954 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.006-1.369l-.36-.213-3.714.968.991-3.602-.234-.371A9.818 9.818 0 1 1 12 21.818z" />
                 </svg>
                 Chat on WhatsApp
-              </button>
+              </motion.button>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Section 7: Newsletter */}
-        <section style={{ backgroundColor: "#FAF8F3", padding: "120px 32px", borderTop: "1px solid #E8E3D9" }}>
+        <motion.section ref={newsletterRef} variants={revealVariants} initial="hidden" animate={newsletterAnim} style={{ backgroundColor: "#FAF8F3", padding: "120px 32px", borderTop: "1px solid #E8E3D9" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
             <div>
               <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 40, color: "#1A3D2B", marginBottom: 16 }}>
@@ -277,9 +287,9 @@ export function HomePage() {
                   placeholder="Your email address" 
                   style={{ flex: 1, padding: "16px 20px", borderRadius: 8, border: "1px solid #E8E3D9", backgroundColor: "#FFFDF9", fontFamily: "'Inter', sans-serif", fontSize: 16, outline: "none", color: "#1C1917" }}
                 />
-                <button type="submit" style={{ backgroundColor: "#1A3D2B", color: "#FFFDF9", padding: "0 32px", borderRadius: 8, fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, border: "none", cursor: "pointer" }}>
+                <motion.button whileTap={buttonTap} whileHover={buttonHover} type="submit" style={{ backgroundColor: "#1A3D2B", color: "#FFFDF9", padding: "0 32px", borderRadius: 8, fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, border: "none", cursor: "pointer" }}>
                   Subscribe
-                </button>
+                </motion.button>
               </form>
             </div>
             <div style={{ height: "400px", borderRadius: 24, overflow: "hidden" }}>
@@ -290,11 +300,11 @@ export function HomePage() {
               />
             </div>
           </div>
-        </section>
+        </motion.section>
 
       </main>
 
       <Footer />
-    </div>
+    </motion.div>
   );
 }

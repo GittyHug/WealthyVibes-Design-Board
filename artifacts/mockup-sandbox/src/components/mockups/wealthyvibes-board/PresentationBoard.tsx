@@ -1,5 +1,7 @@
 import React from 'react';
 import { Search, ShoppingBag, User, Star, ChevronDown, Minus, Plus, Menu, Truck, ShieldCheck, RefreshCcw } from 'lucide-react';
+import { motion, AnimatePresence } from "framer-motion";
+import { pageVariants, staggerContainer, staggerChild, cardHover } from "../wealthyvibes-pages/_shared/animations";
 
 const WhiteBottle = ({ name }: { name: string }) => (
   <div className="flex flex-col items-center group">
@@ -369,7 +371,7 @@ const Screen3 = () => (
 
 export default function PresentationBoard() {
   return (
-    <div className="min-h-screen w-full bg-[#1a1a1a] flex items-center justify-center overflow-auto font-['Inter']">
+    <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit" className="min-h-screen w-full bg-[#1a1a1a] flex items-center justify-center overflow-auto font-['Inter']">
       <style dangerouslySetInnerHTML={{__html: `
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
         
@@ -390,22 +392,34 @@ export default function PresentationBoard() {
          
          {/* Top Header */}
          <div className="absolute top-[4.5rem] text-center z-10">
-            <h1 className="text-[11px] tracking-[0.45em] uppercase text-[#1A3D2B]/50 font-bold mb-3">WealthyVibes</h1>
-            <p className="text-[#1A3D2B] font-['Playfair_Display'] text-[28px] font-medium">UI/UX Design System</p>
+            <motion.p initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1, duration:0.4 }} className="text-[11px] tracking-[0.45em] uppercase text-[#1A3D2B]/50 font-bold mb-3">WealthyVibes</motion.p>
+            <motion.h1 initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.2, duration:0.4 }} className="text-[#1A3D2B] font-['Playfair_Display'] text-[28px] font-medium">UI/UX Design System</motion.h1>
          </div>
 
          {/* Screens Container */}
-         <div className="flex items-center gap-[4.5rem] z-10 mt-16 scale-95 transform origin-center">
-            <Screen1 />
-            <Screen2 />
-            <Screen3 />
-         </div>
+         <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="flex items-center gap-[4.5rem] z-10 mt-16 scale-95 transform origin-center">
+            <motion.div variants={staggerChild}>
+              <motion.div initial="rest" whileHover="hover" variants={cardHover}>
+                <Screen1 />
+              </motion.div>
+            </motion.div>
+            <motion.div variants={staggerChild}>
+              <motion.div initial="rest" whileHover="hover" variants={cardHover}>
+                <Screen2 />
+              </motion.div>
+            </motion.div>
+            <motion.div variants={staggerChild}>
+              <motion.div initial="rest" whileHover="hover" variants={cardHover}>
+                <Screen3 />
+              </motion.div>
+            </motion.div>
+         </motion.div>
          
          {/* Bottom watermark */}
          <div className="absolute bottom-10 left-10 text-[10px] text-[#1A3D2B]/30 tracking-widest font-semibold uppercase">
            mockup sandbox
          </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

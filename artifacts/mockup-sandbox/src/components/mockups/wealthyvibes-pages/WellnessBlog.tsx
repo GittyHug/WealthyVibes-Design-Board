@@ -1,18 +1,27 @@
+import { motion, AnimatePresence } from "framer-motion";
+import { pageVariants, revealVariants, staggerContainer, staggerChild, cardHover, useScrollReveal } from "./_shared/animations";
 import { Navbar } from "./_shared/Navbar";
 import { Footer } from "./_shared/Footer";
 import "./_group.css";
 
 export function WellnessBlog() {
+  const featuredReveal = useScrollReveal();
+
   return (
-    <div style={{ backgroundColor: "#FAF8F3", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <motion.div variants={pageVariants} initial="initial" animate="animate" exit="exit" style={{ backgroundColor: "#FAF8F3", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Navbar activePage="blog" />
       
       <main style={{ flex: 1, paddingBottom: 100 }}>
         {/* Header */}
         <section style={{ textAlign: "center", padding: "80px 20px 60px" }}>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: "4.5rem", color: "#1A3D2B", margin: 0, fontWeight: 500, letterSpacing: "-1px" }}>
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.7, ease: [0.22,1,0.36,1] }}
+            style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: "4.5rem", color: "#1A3D2B", margin: 0, fontWeight: 500, letterSpacing: "-1px" }}
+          >
             The Vibe Journal
-          </h1>
+          </motion.h1>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.125rem", color: "#78716C", marginTop: "1.25rem", fontWeight: 300 }}>
             Evidence-based wellness, clinical nutrition, and lifestyle medicine.
           </p>
@@ -20,9 +29,17 @@ export function WellnessBlog() {
 
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 32px" }}>
           {/* Featured Article */}
-          <section style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 48, marginBottom: 80, alignItems: "center" }}>
+          <motion.section 
+            ref={featuredReveal.ref}
+            initial="hidden"
+            animate={featuredReveal.animate}
+            variants={revealVariants}
+            style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 48, marginBottom: 80, alignItems: "center" }}
+          >
             <div style={{ borderRadius: 16, overflow: "hidden", aspectRatio: "4/3", backgroundColor: "#E8E3D9", position: "relative" }}>
-              <img src="/__mockup/images/wv-blog-hero.jpg" alt="Featured Article" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.5s ease" }} />
+              <motion.div whileHover={{ scale: 1.02 }} transition={{ duration: 0.4 }} style={{ width: "100%", height: "100%" }}>
+                <img src="/__mockup/images/wv-blog-hero.jpg" alt="Featured Article" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </motion.div>
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.1), transparent)", pointerEvents: "none" }}></div>
             </div>
             <div style={{ paddingRight: 24 }}>
@@ -48,7 +65,7 @@ export function WellnessBlog() {
                 <span>7 min read</span>
               </div>
             </div>
-          </section>
+          </motion.section>
 
           {/* Category Pills */}
           <section style={{ display: "flex", gap: 12, marginBottom: 80, flexWrap: "wrap", justifyContent: "center" }}>
@@ -73,94 +90,109 @@ export function WellnessBlog() {
           {/* Grid and Sidebar layout */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 340px", gap: 80 }}>
             {/* Main Content Grid (Masonry/Mixed) */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px 40px", alignContent: "start" }}>
+            <motion.div 
+              variants={staggerContainer} 
+              initial="hidden" 
+              animate="visible" 
+              style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px 40px", alignContent: "start" }}
+            >
               
               {/* Card 1 */}
-              <article style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-                <div style={{ aspectRatio: "3/4", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
-                   <img src="/__mockup/images/wv-blog-1.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                </div>
-                <div>
-                  <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Sleep & Recovery</span>
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.75rem", color: "#1C1917", margin: "12px 0", lineHeight: 1.25, letterSpacing: "-0.5px" }}>
-                    Why Magnesium Deficiency Feels Like Anxiety
-                  </h3>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: "#78716C", lineHeight: 1.6, margin: "0 0 16px 0", fontWeight: 300 }}>
-                    Exploring the neurological pathways that connect our cellular magnesium levels directly to our central nervous system's stress response.
-                  </p>
-                  <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Oct 8 • 5 min read</div>
-                </div>
-              </article>
+              <motion.div variants={staggerChild}>
+                <motion.article initial="rest" whileHover="hover" variants={cardHover} style={{ display: "flex", flexDirection: "column", gap: 20, height: "100%" }}>
+                  <div style={{ aspectRatio: "3/4", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
+                     <img src="/__mockup/images/wv-blog-1.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  </div>
+                  <div>
+                    <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Sleep & Recovery</span>
+                    <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.75rem", color: "#1C1917", margin: "12px 0", lineHeight: 1.25, letterSpacing: "-0.5px" }}>
+                      Why Magnesium Deficiency Feels Like Anxiety
+                    </h3>
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: "#78716C", lineHeight: 1.6, margin: "0 0 16px 0", fontWeight: 300 }}>
+                      Exploring the neurological pathways that connect our cellular magnesium levels directly to our central nervous system's stress response.
+                    </p>
+                    <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Oct 8 • 5 min read</div>
+                  </div>
+                </motion.article>
+              </motion.div>
 
               {/* Card 2 */}
-              <article style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-                <div style={{ aspectRatio: "4/3", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
-                   <img src="/__mockup/images/wv-blog-2.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                </div>
-                <div>
-                  <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Supplements 101</span>
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.75rem", color: "#1C1917", margin: "12px 0", lineHeight: 1.25, letterSpacing: "-0.5px" }}>
-                    Collagen: What the Science Actually Says
-                  </h3>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: "#78716C", lineHeight: 1.6, margin: "0 0 16px 0", fontWeight: 300 }}>
-                    Separating marketing hype from clinical trials in the world of structural proteins, skin elasticity, and joint health.
-                  </p>
-                  <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Oct 5 • 6 min read</div>
-                </div>
-              </article>
+              <motion.div variants={staggerChild}>
+                <motion.article initial="rest" whileHover="hover" variants={cardHover} style={{ display: "flex", flexDirection: "column", gap: 20, height: "100%" }}>
+                  <div style={{ aspectRatio: "4/3", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
+                     <img src="/__mockup/images/wv-blog-2.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  </div>
+                  <div>
+                    <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Supplements 101</span>
+                    <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.75rem", color: "#1C1917", margin: "12px 0", lineHeight: 1.25, letterSpacing: "-0.5px" }}>
+                      Collagen: What the Science Actually Says
+                    </h3>
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: "#78716C", lineHeight: 1.6, margin: "0 0 16px 0", fontWeight: 300 }}>
+                      Separating marketing hype from clinical trials in the world of structural proteins, skin elasticity, and joint health.
+                    </p>
+                    <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Oct 5 • 6 min read</div>
+                  </div>
+                </motion.article>
+              </motion.div>
 
               {/* Card 3 (Full Width) */}
-              <article style={{ display: "flex", flexDirection: "column", gap: 24, gridColumn: "1 / -1" }}>
-                <div style={{ aspectRatio: "21/9", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
-                   <img src="/__mockup/images/wv-blog-3.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                </div>
-                <div style={{ maxWidth: "85%" }}>
-                  <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Nutrition Science</span>
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "2.25rem", color: "#1C1917", margin: "12px 0 16px", lineHeight: 1.15, letterSpacing: "-0.5px" }}>
-                    Circadian Fasting: Aligning Meals with Your Biological Clock
-                  </h3>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, color: "#78716C", lineHeight: 1.6, margin: "0 0 20px 0", fontWeight: 300 }}>
-                    How timing your nutrient intake to match your body's natural circadian rhythms can optimize metabolic health, improve insulin sensitivity, and enhance daytime cognitive function.
-                  </p>
-                  <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Oct 1 • 8 min read</div>
-                </div>
-              </article>
+              <motion.div variants={staggerChild} style={{ gridColumn: "1 / -1" }}>
+                <motion.article initial="rest" whileHover="hover" variants={cardHover} style={{ display: "flex", flexDirection: "column", gap: 24, height: "100%" }}>
+                  <div style={{ aspectRatio: "21/9", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
+                     <img src="/__mockup/images/wv-blog-3.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  </div>
+                  <div style={{ maxWidth: "85%" }}>
+                    <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Nutrition Science</span>
+                    <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "2.25rem", color: "#1C1917", margin: "12px 0 16px", lineHeight: 1.15, letterSpacing: "-0.5px" }}>
+                      Circadian Fasting: Aligning Meals with Your Biological Clock
+                    </h3>
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, color: "#78716C", lineHeight: 1.6, margin: "0 0 20px 0", fontWeight: 300 }}>
+                      How timing your nutrient intake to match your body's natural circadian rhythms can optimize metabolic health, improve insulin sensitivity, and enhance daytime cognitive function.
+                    </p>
+                    <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Oct 1 • 8 min read</div>
+                  </div>
+                </motion.article>
+              </motion.div>
 
               {/* Card 4 */}
-              <article style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-                <div style={{ aspectRatio: "1/1", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
-                   <img src="/__mockup/images/wv-blog-4.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                </div>
-                <div>
-                  <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Gut Health</span>
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", color: "#1C1917", margin: "12px 0 8px", lineHeight: 1.25, letterSpacing: "-0.5px" }}>
-                    The Microbiome-Brain Connection
-                  </h3>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: "#78716C", lineHeight: 1.5, margin: "0 0 12px 0", fontWeight: 300 }}>
-                    Understanding how gut bacteria communicate directly with the brain via the vagus nerve.
-                  </p>
-                  <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Sep 28 • 4 min read</div>
-                </div>
-              </article>
+              <motion.div variants={staggerChild}>
+                <motion.article initial="rest" whileHover="hover" variants={cardHover} style={{ display: "flex", flexDirection: "column", gap: 20, height: "100%" }}>
+                  <div style={{ aspectRatio: "1/1", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
+                     <img src="/__mockup/images/wv-blog-4.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  </div>
+                  <div>
+                    <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Gut Health</span>
+                    <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", color: "#1C1917", margin: "12px 0 8px", lineHeight: 1.25, letterSpacing: "-0.5px" }}>
+                      The Microbiome-Brain Connection
+                    </h3>
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: "#78716C", lineHeight: 1.5, margin: "0 0 12px 0", fontWeight: 300 }}>
+                      Understanding how gut bacteria communicate directly with the brain via the vagus nerve.
+                    </p>
+                    <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Sep 28 • 4 min read</div>
+                  </div>
+                </motion.article>
+              </motion.div>
 
               {/* Card 5 */}
-              <article style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-                <div style={{ aspectRatio: "4/5", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
-                   <img src="/__mockup/images/wv-blog-5.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                </div>
-                <div>
-                  <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Supplements 101</span>
-                  <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", color: "#1C1917", margin: "12px 0 8px", lineHeight: 1.25, letterSpacing: "-0.5px" }}>
-                    Ashwagandha vs. Rhodiola: Choosing Your Adaptogen
-                  </h3>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: "#78716C", lineHeight: 1.5, margin: "0 0 12px 0", fontWeight: 300 }}>
-                    A clinical breakdown of when to use which root for cortisol management and energy.
-                  </p>
-                  <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Sep 25 • 6 min read</div>
-                </div>
-              </article>
+              <motion.div variants={staggerChild}>
+                <motion.article initial="rest" whileHover="hover" variants={cardHover} style={{ display: "flex", flexDirection: "column", gap: 20, height: "100%" }}>
+                  <div style={{ aspectRatio: "4/5", borderRadius: 12, overflow: "hidden", backgroundColor: "#E8E3D9" }}>
+                     <img src="/__mockup/images/wv-blog-5.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  </div>
+                  <div>
+                    <span style={{ color: "#8BAF7C", fontSize: 11, fontWeight: 700, fontFamily: "'Inter', sans-serif", textTransform: "uppercase", letterSpacing: "0.5px" }}>Supplements 101</span>
+                    <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.5rem", color: "#1C1917", margin: "12px 0 8px", lineHeight: 1.25, letterSpacing: "-0.5px" }}>
+                      Ashwagandha vs. Rhodiola: Choosing Your Adaptogen
+                    </h3>
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: "#78716C", lineHeight: 1.5, margin: "0 0 12px 0", fontWeight: 300 }}>
+                      A clinical breakdown of when to use which root for cortisol management and energy.
+                    </p>
+                    <div style={{ fontSize: 13, color: "#A8A29E", fontFamily: "'Inter', sans-serif" }}>Sep 25 • 6 min read</div>
+                  </div>
+                </motion.article>
+              </motion.div>
 
-            </div>
+            </motion.div>
 
             {/* Sidebar */}
             <aside>
@@ -247,6 +279,6 @@ export function WellnessBlog() {
       </main>
 
       <Footer />
-    </div>
+    </motion.div>
   );
 }
