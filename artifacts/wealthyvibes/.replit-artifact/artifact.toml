@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "WealthyVibes"
+version = "1.0.0"
+id = "artifacts/wealthyvibes"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19442
+
+[services.development]
+run = "pnpm --filter @workspace/wealthyvibes run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/wealthyvibes", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/wealthyvibes/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19442"
+BASE_PATH = "/"

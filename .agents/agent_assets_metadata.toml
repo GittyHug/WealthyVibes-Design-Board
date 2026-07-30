@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "BuRHaGcT53nClGbuP7Uz6"
+uri = "file://WealthyVibes.zip"
+type = "unspecified"
+title = "WealthyVibes — Full Source Code"
